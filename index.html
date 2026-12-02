@@ -363,6 +363,16 @@ button.card-link {
 h1 {
   margin-bottom: 30px;
 }
+
+.faellespause-kolonner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.faellespause-kolonner p {
+  margin: 0 0 10px;
+}
 </style>
 </head>
   
@@ -378,11 +388,29 @@ h1 {
   </div>
   <p>Tryk her for at se frokostmenuen.</p>
 </a>
-<section class="card"><div class="card-head"><div class="icon">🤝</div><h3>Fællespause</h3></div>
-  <p><strong>Mandag kl. 11.00 - 11.30</strong><br>I kantinen med Peter</p>
-  <p><strong>Tirsdag kl. 11.00 - 11.30</strong><br>Nedenunder med Sanne</p>
-  <p><strong>Onsdag kl. 11.00 - 11.30</strong><br>I kantinen med Bettina</p>
-  <p><strong>Torsdag kl. 11.00 - 11.30</strong><br>Nedenunder med Anja</p>
+<section class="card">
+  <div class="card-head">
+    <div class="icon">🤝</div>
+    <h3>Fællespause</h3>
+  </div>
+
+  <div class="faellespause-kolonner">
+    <div>
+      <p><strong>Mandag kl. 11.00 - 11.30</strong><br>
+      I kantinen med Peter</p>
+
+      <p><strong>Tirsdag kl. 11.00 - 11.30</strong><br>
+      Nedenunder med Sanne</p>
+    </div>
+
+    <div>
+      <p><strong>Onsdag kl. 11.00 - 11.30</strong><br>
+      I kantinen med Bettina</p>
+
+      <p><strong>Torsdag kl. 11.00 - 11.30</strong><br>
+      Nedenunder med Anja</p>
+    </div>
+  </div>
 </section>
 <button type="button"
   class="card card-link"
