@@ -373,6 +373,28 @@ h1 {
 .faellespause-kolonner p {
   margin: 0 0 10px;
 }
+
+/* Undgå ekstra højde fra padding og kanter */
+* {
+  box-sizing: border-box;
+}
+
+/* Tilpas kortene til skærmens højde */
+@media (max-height: 850px) {
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .card p {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+}
 </style>
 </head>
   
