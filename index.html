@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dagens overblik – forside</title>
+<style>
+:root{--gray:#323D4F;--turquoise:#00A09A;--panel:#394658;--panel-soft:#414e61;--line:#596578;--paper:#323D4F}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--turquoise);background:var(--gray)}
+header{background:var(--gray);color:var(--turquoise);padding:28px 24px 30px;border-bottom:2px solid var(--turquoise)}
+.header-inner,main{max-width:1240px;margin:0 auto}
+.eyebrow{margin:0 0 7px;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;opacity:.9}
+h1{margin:0;font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;color:var(--turquoise)}
+.subtitle{margin:9px 0 0;max-width:720px;line-height:1.5;color:var(--turquoise)}
+main{padding:25px 24px 40px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.welcome h2{margin:0;font-size:22px;color:var(--turquoise)}
+.date-pill{background:var(--panel-soft);color:var(--turquoise);border:1px solid var(--turquoise);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 10px rgba(0,0,0,.08);min-height:170px}
+.card-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+button.card-link {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  min-height: 170px;
+  padding: 18px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.card-link .card-head {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+button.card-link p {
+  margin-top: 0;
+}
+
+button.card-link .card-head {
+  margin-bottom: 12px;
+}
+
+button.card-link h3 {
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0;
+}
+.card-link {
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+              border-color 0.12s ease, background 0.12s ease;
+}
+
+.card-link:hover {
+  border-color: var(--turquoise);
+  box-shadow: 0 5px 16px rgba(0,0,0,.2);
+  transform: translateY(-2px);
+}
+
+.card-link:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  background: var(--panel-soft);
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 3px;
+}.card-link:focus-visible{outline:2px solid var(--turquoise);outline-offset:3px}
+.card-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.icon {
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  font-size: 32px;
+}
+
+.icon > img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.logo-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.card h3{font-size:17px;line-height:1.25;margin:0;color:var(--turquoise)}
+.card p{font-size:14px;line-height:1.55;color:var(--turquoise);margin:0}
+.card ul{padding-left:19px;margin:0;color:var(--turquoise);font-size:14px;line-height:1.7}
+.highlight{background:var(--panel-soft);border-radius:10px;padding:12px}
+.highlight strong{display:block;color:var(--turquoise);font-size:14px;margin-bottom:4px}
+.notice{border-left:3px solid var(--turquoise);padding-left:11px}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.person{display:flex;align-items:center;gap:8px;background:var(--panel-soft);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--turquoise)}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gray);border:1px solid var(--turquoise);color:var(--turquoise);font-weight:700;font-size:11px}
+.weather{display:flex;align-items:center;gap:13px}.weather-icon{font-size:36px}.temp{font-size:28px;font-weight:750;color:var(--turquoise)}
+footer{text-align:center;color:var(--turquoise);padding:0 20px 25px;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:24px 17px}.header-inner,main{max-width:100%}main{padding:20px 14px 30px}.grid{grid-template-columns:1fr}.card{min-height:0}}
+.frokost-kort {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  text-decoration: none;
+}
+
+.frokost-ikon {
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  font-size: 32px;
+}
+
+.frokost-kort h2 {
+  color: var(--turquoise);
+  margin: 0;
+  font-size: 24px;
+}
+  
+/* Vejr-vinduet med DMI */
+
+.weather-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dmi-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.dmi-vindue {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 80vh;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dmi-vindue iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.dmi-luk {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--turquoise);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .dmi-vindue {
+    width: 98%;
+    height: 85vh;
+  }
+}
+  
+/* Pop op-vindue til Om Special Minds */
+
+.om-sm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.om-sm-vindue {
+  width: 95%;
+  height: 90vh;
+  max-width: 1600px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.om-sm-vindue iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.om-sm-luk {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 10;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #00A09A;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.om-sm-overlay.aktiv {
+  display: flex;
+}
+  
+.card-head {
+  display: flex;
+  align-items: center;
+}
+
+.card-head h3 {
+  margin: 0;
+}
+
+/* Bevar kortenes oprindelige størrelse */
+
+body {
+  overflow-x: hidden;
+}
+
+main {
+  width: 100%;
+  max-width: 1240px;
+  height: auto;
+  min-height: 0;
+  padding: 25px 24px 40px;
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 16px;
+}
+
+.card,
+button.card-link {
+  height: auto;
+  min-height: 170px;
+  padding: 18px;
+  border-radius: 16px;
+}
+
+/* Tilpas kortene ved zoom og mindre skærmhøjde */
+
+@media (max-height: 650px) {
+  main {
+    padding: 10px;
+  }
+
+  .grid {
+    height: calc(100dvh - 20px);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card,
+  button.card-link {
+    min-height: 0;
+    height: 100%;
+    padding: 10px;
+  }
+
+  .card-head {
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+
+  .card h3,
+  button.card-link h3 {
+    font-size: 13px;
+  }
+
+  .card p,
+  .card ul {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .weather-icon {
+    font-size: 24px;
+  }
+
+  .temp {
+    font-size: 20px;
+  }
+}
+
+/* Tydeligere felter på forsiden */
+.card {
+  background: #3d4a5e;
+  border: 1px solid #68778c;
+  box-shadow: 0 5px 0 #263243, 0 8px 14px rgba(0, 0, 0, 0.28);
+  color: white;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card h3 {
+  color: #00b8ae;
+}
+
+.card p {
+  color: #d0d7e0;
+}
+
+.card:hover {
+  background: #435168;
+  border-color: #8190a4;
+  box-shadow: 0 6px 0 #263243, 0 11px 18px rgba(0, 0, 0, 0.36);
+  transform: translateY(-2px);
+}
+
+.card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #263243, 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+  
+h1 {
+  margin-bottom: 30px;
+}
+
+.faellespause-kolonner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.faellespause-kolonner p {
+  margin: 0 0 10px;
+}
+
+/* Undgå ekstra højde fra padding og kanter */
+* {
+  box-sizing: border-box;
+}
+
+/* Tilpas kortene til skærmens højde */
+@media (max-height: 850px) {
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .card p {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+}
+
+.faellesundervisning-indhold {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.faellesundervisning-program p {
+  margin: 8px 0;
+}
+
+.faellesundervisning-info {
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+  border-left: 2px solid #68778c;
+}
+
+/* Pop-up med fællesundervisning */
+.faelles-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 3vh 3vw;
+}
+
+.faelles-popup.vis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faelles-popup-indhold {
+  width: 100%;
+  height: 100%;
+  background: #323D4F;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.faelles-luk {
+  align-self: flex-end;
+  margin: 10px;
+  padding: 10px 20px;
+  background: #00A09A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.faelles-popup iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  background: white;
+}
+</style>
+</head>
+  
+<body>
+<main>
+<h1 style="text-align: center">Velkommen til Special Minds</h1>
+<div class="grid">
+<a class="card card-link" href="frokostmenu.html"
+   aria-label="Se frokostmenuen her.">
+  <div class="card-head">
+    <div class="icon">🍽️</div>
+    <h3>Frokostmenu <span class="frokost-pil">↗</span></h3>
+  </div>
+</a>
+<section class="card">
+  <div class="card-head">
+    <div class="icon">🤝</div>
+    <h3>Fællespause</h3>
+  </div>
+
+  <div class="faellespause-kolonner">
+    <div>
+      <p><strong>Mandag kl. 11.00 - 11.30</strong><br>
+      I kantinen med Peter</p>
+
+      <p><strong>Tirsdag kl. 11.00 - 11.30</strong><br>
+      Nedenunder med Sanne</p>
+    </div>
+
+    <div>
+      <p><strong>Onsdag kl. 11.00 - 11.30</strong><br>
+      I kantinen med Bettina</p>
+
+      <p><strong>Torsdag kl. 11.00 - 11.30</strong><br>
+      Nedenunder med Anja</p>
+    </div>
+  </div>
+</section>
+<button type="button"
+  class="card card-link"
+  onclick="visOmSpecialMinds()">
+
+  <div class="card-head">
+    <div class="icon logo-icon">
+      <img src="special-minds-logo.png" alt="Special Minds">
+    </div>
+    <h3>Om Special Minds ↗</h3>
+  </div>
+
+  <p>Tryk her for at se hvad man bl.a. kan lave på Special Minds</p>
+
+</button>
+<a href="kæledyr.html" class="card card-link">
+  <div class="card-head">
+    <div class="icon">📸</div>
+    <h3>Kæledyrsfotos ↗</h3>
+  </div>
+  <p>Se billeder af vores kæledyr.</p>
+</a>
+<section class="card"><div class="card-head"><div class="icon">💭</div><h3>Friday Minds</h3></div><p>Ugens tema og praktisk information om Friday Minds kan stå her.</p></section>
+<a href="diagram.html" class="card card-link">
+  <div class="card-head">
+    <div class="icon">📊</div>
+    <h3>Fritidsaktiviteter ↗</h3>
+  </div>
+  <div class="notice">
+    <p>Se hvad folk laver i deres fritid.</p>
+  </div>
+</a>
+<button type="button"
+  class="card card-link"
+  onclick="visFaellesundervisning()"
+  style="width:100%;text-align:left;color:inherit;font:inherit">
+
+  <div class="card-head">
+    <div class="icon">📚</div>
+    <h3>Fællesundervisning ↗</h3>
+  </div>
+
+  <div class="faellesundervisning-indhold">
+    <div class="faellesundervisning-program">
+      <p><strong>Mandag kl. 10.00 - 11.00</strong><br>
+      Krea</p>
+
+      <p><strong>Onsdag kl. 10.00 - 11.00</strong><br>
+      Praktisk værksted</p>
+    </div>
+
+    <div class="faellesundervisning-info">
+      <p><strong>Torsdag kl. 10.00 - 11.00</strong><br>
+      Historie og samfundsfag</p>
+      Tryk her for mere info
+    </div>
+  </div>
+</button>
+<a class="card card-link" href="find-vej.html" aria-label="Find vej til en medarbejder"><div class="card-head"><div class="icon">🧭</div><h3>Find vej ↗</h3></div><div class="highlight"><strong>Find en medarbejder</strong><p>Tryk her for at se medarbejderne og finde vej til dem.</p></div></a>
+
+<button type="button"
+  class="card card-link weather-card"
+  onclick="visDmi()"
+  aria-label="Åbn DMI's vejrudsigt for Aalborg">
+
+  <div class="card-head">
+    <div class="icon">🌤️</div>
+    <h3>Vejret i Aalborg ↗</h3>
+  </div>
+
+  <div class="weather">
+    <div class="weather-icon" id="weather-icon">🌡️</div>
+    <div>
+      <div class="temp" id="weather-temp">Henter…</div>
+      <p id="weather-description">Henter seneste måling fra DMI</p>
+    </div>
+  </div>
+
+  <p style="margin-top:10px" id="weather-details">
+    Vind: henter…
+  </p>
+
+  <p style="margin-top:6px;font-size:12px"
+     id="weather-updated">
+    Henter tidspunkt for målingen…
+  </p>
+
+</button>
+</div>
+  
+</main>
+  
+<!-- Pop op-vindue Om Special Minds -->
+
+<div class="om-sm-overlay" id="omSmOverlay"
+     onclick="lukOmSpecialMinds(event)">
+
+  <div class="om-sm-vindue">
+
+    <button class="om-sm-luk"
+      onclick="lukOmSpecialMinds(event)">
+      ×
+    </button>
+
+    <iframe
+      id="omSmIframe"
+      title="Om Special Minds"
+      src="about:blank">
+    </iframe>
+
+  </div>
+</div>
+  
+<script>
+function visOmSpecialMinds() {
+  document.getElementById("omSmOverlay").style.display = "flex";
+
+  document.getElementById("omSmIframe").src =
+    "https://caro705.github.io/SM-messe-film/";
+}
+
+function lukOmSpecialMinds(event) {
+  if (
+    !event ||
+    event.target.id === "omSmOverlay" ||
+    event.target.classList.contains("om-sm-luk")
+  ) {
+    document.getElementById("omSmOverlay").style.display = "none";
+
+    document.getElementById("omSmIframe").src = "about:blank";
+  }
+}
+  document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    lukOmSpecialMinds();
+  }
+});
+
+function visFaellesundervisning() {
+  document.getElementById("faellesPopup").classList.add("vis");
+}
+
+function lukFaellesundervisning() {
+  document.getElementById("faellesPopup").classList.remove("vis");
+}
+  
+let dmiVindue = null;
+
+function visDmi() {
+  dmiVindue = window.open(
+    "https://www.dmi.dk/lokation/show/DK/2624886/Aalborg",
+    "DMIvejr",
+    "popup=yes,width=1100,height=750,resizable=yes,scrollbars=yes"
+  );
+
+  if (dmiVindue) {
+    dmiVindue.focus();
+  } else {
+    alert("DMI-vinduet blev blokeret. Tillad pop-up-vinduer for denne side i browseren.");
+  }
+}
+  
+// DMI's official open observation API. The box covers Aalborg and nearby stations.
+const dmiBase = 'https://opendataapi.dmi.dk/v2/metObs/collections/observation/items';
+const aalborgBox = '9.70,56.90,10.20,57.20';
+const dmiForecastUrl = 'https://www.dmi.dk/lokation/show/DK/2624886/Aalborg';
+function dmiObservationUrl(parameterId) {
+  const params = new URLSearchParams({
+    parameterId,
+    bbox: aalborgBox,
+    'bbox-crs': 'http://www.opengis.net/def/crs/OGC/1.3/CRS84',
+    period: 'latest-hour',
+    limit: '100',
+    sortorder: 'observed,DESC'
+  });
+  return `${dmiBase}?${params.toString()}`;
+}
+function distanceKm(lon1, lat1, lon2, lat2) {
+  const rad = n => n * Math.PI / 180;
+  const dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+async function getDmiFeatures(parameterId) {
+  const response = await fetch(dmiObservationUrl(parameterId));
+  if (!response.ok) throw new Error('DMI-data kunne ikke hentes');
+  const data = await response.json();
+  return (data.features || []).filter(f => Number.isFinite(Number(f.properties?.value)) && f.geometry?.coordinates);
+}
+function closestRecent(features) {
+  const now = Date.now();
+  return features
+    .filter(f => now - new Date(f.properties.observed).getTime() < 2 * 60 * 60 * 1000)
+    .sort((a,b) => {
+      const [alon, alat] = a.geometry.coordinates;
+      const [blon, blat] = b.geometry.coordinates;
+      const da = distanceKm(9.9217,57.0488,alon,alat);
+      const db = distanceKm(9.9217,57.0488,blon,blat);
+      // Prefer nearby stations, with a small penalty for older readings.
+      const sa = da + Math.max(0, now - new Date(a.properties.observed).getTime()) / 3600000 * 2;
+      const sb = db + Math.max(0, now - new Date(b.properties.observed).getTime()) / 3600000 * 2;
+      return sa - sb;
+    })[0];
+}
+function describeDmiWeather(weatherValue, cloudValue) {
+  const code = Number(weatherValue);
+  const clouds = Number(cloudValue);
+
+  // DMI's automatiske vejrobservationer
+  const weatherCodes = {
+    110: { icon: "🌫️", text: "Tåge" },
+    120: { icon: "🌫️", text: "Tåge" },
+    121: { icon: "🌧️", text: "Regnvejr" },
+    123: { icon: "🌧️", text: "Regnvejr" },
+    122: { icon: "❄️", text: "Snevejr" },
+    124: { icon: "❄️", text: "Snevejr" },
+    125: { icon: "🌧️", text: "Isslag" },
+    126: { icon: "⛈️", text: "Tordenvejr" }
+  };
+
+  if (Number.isFinite(code) && weatherCodes[code]) {
+    return weatherCodes[code];
+  }
+
+  // Beskrivelse ud fra DMI's skydække i oktas
+  if (Number.isFinite(clouds)) {
+    if (clouds <= 1) {
+      return { icon: "☀️", text: "Overvejende klart" };
+    }
+    if (clouds <= 3) {
+      return { icon: "🌤️", text: "Let skyet" };
+    }
+    if (clouds <= 5) {
+      return { icon: "⛅", text: "Delvist skyet" };
+    }
+    return { icon: "☁️", text: "Overskyet" };
+  }
+
+  return { icon: "🌤️", text: "Aktuelt vejr – observation mangler" };
+}
+ 
+async function updateWeather() {
+  const description = document.getElementById('weather-description');
+
+  const weatherCodes = {
+    0: ["☀️", "Klart vejr"],
+    1: ["🌤️", "Overvejende klart"],
+    2: ["⛅", "Delvist skyet"],
+    3: ["☁️", "Overskyet"],
+    45: ["🌫️", "Tåge"],
+    48: ["🌫️", "Tåge"],
+    51: ["🌦️", "Let støvregn"],
+    53: ["🌦️", "Støvregn"],
+    55: ["🌧️", "Kraftig støvregn"],
+    56: ["🌧️", "Underafkølet støvregn"],
+    57: ["🌧️", "Kraftig underafkølet støvregn"],
+    61: ["🌧️", "Let regn"],
+    63: ["🌧️", "Regn"],
+    65: ["🌧️", "Kraftig regn"],
+    66: ["🌧️", "Underafkølet regn"],
+    67: ["🌧️", "Kraftig underafkølet regn"],
+    71: ["🌨️", "Let sne"],
+    73: ["❄️", "Sne"],
+    75: ["❄️", "Kraftig sne"],
+    77: ["🌨️", "Snekorn"],
+    80: ["🌦️", "Regnbyger"],
+    81: ["🌧️", "Kraftige regnbyger"],
+    82: ["🌧️", "Meget kraftige regnbyger"],
+    85: ["🌨️", "Snebyger"],
+    86: ["❄️", "Kraftige snebyger"],
+    95: ["⛈️", "Tordenvejr"],
+    96: ["⛈️", "Torden og hagl"],
+    99: ["⛈️", "Kraftigt tordenvejr med hagl"]
+  };
+
+  try {
+    const url =
+      'https://api.open-meteo.com/v1/forecast' +
+      '?latitude=57.0488&longitude=9.9217' +
+      '&current=temperature_2m,wind_speed_10m,weather_code' +
+      '&wind_speed_unit=ms' +
+      '&timezone=Europe%2FCopenhagen';
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Vejrdata kunne ikke hentes');
+
+    const data = await response.json();
+    const current = data.current;
+    const weather = weatherCodes[current.weather_code];
+
+    document.getElementById('weather-temp').textContent =
+      `${Math.round(current.temperature_2m * 10) / 10} °C`;
+
+    document.getElementById('weather-icon').textContent =
+      weather ? weather[0] : "🌤️";
+
+    description.textContent =
+      weather ? weather[1] : "Vejrbeskrivelse ikke tilgængelig";
+
+    document.getElementById('weather-details').textContent =
+      `Vind: ${Math.round(current.wind_speed_10m * 10) / 10} m/s`;
+
+    document.getElementById('weather-updated').textContent =
+      `Seneste opdatering: ${new Date(current.time).toLocaleTimeString(
+        'da-DK',
+        { hour: '2-digit', minute: '2-digit' }
+      )} · Tryk her for at åbne vejrudsigten`;
+
+  } catch (error) {
+    document.getElementById('weather-temp').textContent = '—';
+    document.getElementById('weather-icon').textContent = '🌡️';
+    description.textContent = 'Vejret kunne ikke hentes lige nu.';
+    document.getElementById('weather-details').textContent =
+      'Prøv igen om lidt.';
+    document.getElementById('weather-updated').textContent =
+      'Vejrdata opdateres automatisk.';
+  }
+}
+
+updateWeather();
+setInterval(updateWeather, 15 * 60 * 1000);
+
+</script>
+  <div id="faellesPopup" class="faelles-popup">
+  <div class="faelles-popup-indhold">
+
+    <button class="faelles-luk"
+      onclick="lukFaellesundervisning()">
+      Luk ✕
+    </button>
+
+    <iframe
+      src="https://nduru88-wq.github.io/S.M.f-llesundervisning/"
+      title="Fællesundervisning">
+    </iframe>
+
+  </div>
+</div>
+</body>
+</html>
