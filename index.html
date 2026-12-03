@@ -527,25 +527,27 @@ h1 {
   onclick="visDmi()"
   aria-label="Åbn DMI's vejrudsigt for Aalborg">
 
-  <div class="card-head">
-    <div class="icon">🌤️</div>
-    <h3>Vejret ↗</h3>
-  </div>
+  <div class="weather-layout">
 
-  <div class="weather">
-    <div class="weather-icon" id="weather-icon">🌡️</div>
-    <div>
-      <div class="temp" id="weather-temp">Henter…</div>
-      <p id="weather-description">Henter seneste måling fra DMI</p>
+    <div class="card-head">
+      <h3>Vejret ↗</h3>
     </div>
+
+    <div class="weather">
+      <div class="weather-icon" id="weather-icon">🌡️</div>
+      <div>
+        <div class="temp" id="weather-temp">Henter…</div>
+        <p id="weather-description">Henter vejr…</p>
+      </div>
+    </div>
+
   </div>
 
-  <p style="margin-top:10px" id="weather-details">
+  <p class="weather-details" id="weather-details">
     Vind: henter…
   </p>
 
-  <p style="margin-top:6px;font-size:12px"
-     id="weather-updated">
+  <p class="weather-updated" id="weather-updated">
     Henter tidspunkt for målingen…
   </p>
 
