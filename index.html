@@ -815,12 +815,6 @@ async function updateWeather() {
     document.getElementById('weather-details').textContent =
       `Vind: ${Math.round(current.wind_speed_10m * 10) / 10} m/s`;
 
-    document.getElementById('weather-updated').textContent =
-      `Seneste opdatering: ${new Date(current.time).toLocaleTimeString(
-        'da-DK',
-        { hour: '2-digit', minute: '2-digit' }
-      )} · Tryk her for at åbne vejrudsigten`;
-
   } catch (error) {
     document.getElementById('weather-temp').textContent = '—';
     document.getElementById('weather-icon').textContent = '🌡️';
