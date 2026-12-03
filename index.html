@@ -460,6 +460,55 @@ h1 {
   border: none;
   background: white;
 }
+
+/* Vejrfeltets størrelse og opbygning */
+.weather-card {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.weather-layout {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.weather-card .card-head {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.weather-card .weather {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.weather-card .weather-icon {
+  font-size: 38px;
+}
+
+.weather-card .temp {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00b8ae;
+}
+
+.weather-card .weather p {
+  margin: 0;
+}
+
+.weather-card .weather-details {
+  margin: 12px 0 0;
+}
+
+.weather-card .weather-updated {
+  margin: 6px 0 0;
+  font-size: 12px;
+}
 </style>
 </head>
   
