@@ -396,6 +396,70 @@ h1 {
   }
 }
 
+.faellesundervisning-indhold {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.faellesundervisning-program p {
+  margin: 8px 0;
+}
+
+.faellesundervisning-info {
+  color: #00b8ae;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+  border-left: 2px solid #68778c;
+}
+
+/* Pop-up med fællesundervisning */
+.faelles-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 3vh 3vw;
+}
+
+.faelles-popup.vis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faelles-popup-indhold {
+  width: 100%;
+  height: 100%;
+  background: #323D4F;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.faelles-luk {
+  align-self: flex-end;
+  margin: 10px;
+  padding: 10px 20px;
+  background: #00A09A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.faelles-popup iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  background: white;
+}
 </style>
 </head>
   
@@ -466,7 +530,33 @@ h1 {
     <p>Se hvad folk laver i deres fritid.</p>
   </div>
 </a>
-<section class="card"><div class="card-head"><div class="icon">📚</div><h3>Fællesundervisning</h3></div><p><strong>Mandag kl. 10.00 - 11.00</strong><br>Krea</p><p><strong>Onsdag kl. 10.00 - 11.00</strong><br>Praktisk værksted</p><p><strong>Torsdag kl. 10.00 - 11.00</strong><br>Historie og samfundsfag</p></section>
+<button type="button"
+  class="card card-link"
+  onclick="visFaellesundervisning()"
+  style="width:100%;text-align:left;color:inherit;font:inherit">
+
+  <div class="card-head">
+    <div class="icon">📚</div>
+    <h3>Fællesundervisning ↗</h3>
+  </div>
+
+  <div class="faellesundervisning-indhold">
+    <div class="faellesundervisning-program">
+      <p><strong>Mandag kl. 10.00 - 11.00</strong><br>
+      Krea</p>
+
+      <p><strong>Onsdag kl. 10.00 - 11.00</strong><br>
+      Praktisk værksted</p>
+
+      <p><strong>Torsdag kl. 10.00 - 11.00</strong><br>
+      Historie og samfundsfag</p>
+    </div>
+
+    <div class="faellesundervisning-info">
+      Tryk her for mere info ↗
+    </div>
+  </div>
+</button>
 <a class="card card-link" href="find-vej.html" aria-label="Find vej til en medarbejder"><div class="card-head"><div class="icon">🧭</div><h3>Find vej ↗</h3></div><div class="highlight"><strong>Find en medarbejder</strong><p>Tryk her for at se medarbejderne og finde vej til dem.</p></div></a>
 
 <button type="button"
@@ -547,6 +637,13 @@ function lukOmSpecialMinds(event) {
   }
 });
 
+function visFaellesundervisning() {
+  document.getElementById("faellesPopup").classList.add("vis");
+}
+
+function lukFaellesundervisning() {
+  document.getElementById("faellesPopup").classList.remove("vis");
+}
   
 let dmiVindue = null;
 
@@ -725,5 +822,20 @@ updateWeather();
 setInterval(updateWeather, 15 * 60 * 1000);
 
 </script>
+  <div id="faellesPopup" class="faelles-popup">
+  <div class="faelles-popup-indhold">
+
+    <button class="faelles-luk"
+      onclick="lukFaellesundervisning()">
+      Luk ✕
+    </button>
+
+    <iframe
+      src="https://nduru88-wq.github.io/S.M.f-llesundervisning/"
+      title="Fællesundervisning">
+    </iframe>
+
+  </div>
+</div>
 </body>
 </html>
