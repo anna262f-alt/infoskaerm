@@ -470,13 +470,16 @@ h1 {
 
 .weather-layout {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
 }
 
 .weather-card .card-head {
   flex-shrink: 0;
   margin: 0;
+  width: 100%;
+  justify-content: center;
 }
 
 .weather-card .weather {
@@ -487,7 +490,7 @@ h1 {
 }
 
 .weather-card .weather-icon {
-  font-size: 38px;
+  font-size: 76px;
 }
 
 .weather-card .temp {
