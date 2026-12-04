@@ -622,15 +622,10 @@ h1 {
       <div class="weather-icon" id="weather-icon">🌡️</div>
       <div>
         <div class="temp" id="weather-temp">Henter…</div>
-        <p id="weather-description">Henter vejr…</p>
       </div>
     </div>
 
   </div>
-
-  <p class="weather-details" id="weather-details">
-    Vind: henter…
-  </p>
 
 </button>
 </div>
@@ -787,7 +782,6 @@ function describeDmiWeather(weatherValue, cloudValue) {
 }
  
 async function updateWeather() {
-  const description = document.getElementById('weather-description');
 
   const weatherCodes = {
     0: ["☀️", "Klart vejr"],
@@ -840,12 +834,6 @@ async function updateWeather() {
 
     document.getElementById('weather-icon').textContent =
       weather ? weather[0] : "🌤️";
-
-    description.textContent =
-      weather ? weather[1] : "Vejrbeskrivelse ikke tilgængelig";
-
-    document.getElementById('weather-details').textContent =
-      `Vind: ${Math.round(current.wind_speed_10m * 10) / 10} m/s`;
 
   } catch (error) {
     document.getElementById('weather-temp').textContent = '—';
