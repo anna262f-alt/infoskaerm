@@ -1,1 +1,318 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fællespause</title>
 
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #323D4F;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .skema {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .skema th,
+    .skema td {
+      border: 2px solid #00A09A;
+      padding: 20px 10px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .skema th {
+      background: #00A09A;
+      color: white;
+      font-size: 22px;
+    }
+
+    .skema td {
+      background: #394658;
+      height: 180px;
+      font-size: 20px;
+    }
+
+    .menu-link {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      background: #00A09A;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-link:hover {
+      background: #008b85;
+      transform: translateY(-3px);
+    }
+    
+    .tilbage {
+      display: block;
+      width: fit-content;
+      margin: 30px auto 0;
+      padding: 14px 22px;
+      background: #00A09A;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+        /* Pop op-vindue */
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .menu-vindue {
+      position: relative;
+      width: 90%;
+      max-width: 950px;
+      height: 80vh;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .menu-vindue iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .luk-menu {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: #00A09A;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    
+    @media (max-width: 650px) {
+      body {
+        padding: 10px;
+      }
+
+      .skema {
+        min-width: 650px;
+      }
+
+      .skema-ramme {
+        overflow-x: auto;
+      }
+    }
+    /* Automatisk tilbagefunktion */
+
+.inaktiv-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.inaktiv-overlay.vis {
+  display: flex;
+}
+
+.inaktiv-vindue {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  padding: 35px 25px 45px;
+  background: var(--panel, #394658);
+  border: 2px solid var(--turquoise, #00A09A);
+  border-radius: 18px;
+  text-align: center;
+  color: var(--turquoise, #00A09A);
+  overflow: hidden;
+}
+
+.inaktiv-vindue h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.inaktiv-vindue p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.inaktiv-knap {
+  margin-top: 15px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--turquoise, #00A09A);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.inaktiv-streg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: rgba(255,255,255,0.2);
+}
+
+.inaktiv-streg-indhold {
+  width: 100%;
+  height: 100%;
+  background: var(--turquoise, #00A09A);
+  transform-origin: left;
+}
+
+.inaktiv-overlay.vis .inaktiv-streg-indhold {
+  animation: inaktivNedtaelling 10s linear forwards;
+}
+
+@keyframes inaktivNedtaelling {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Fællespause</h1>
+
+  <div class="skema-ramme">
+    <table class="skema">
+      <tr>
+        <th>Mandag</th>
+        <th>Tirsdag</th>
+        <th>Onsdag</th>
+        <th>Torsdag</th>
+      </tr>
+
+      <tr>
+        <td>I kantinen med Sanne</td>
+        <td>I kantinen med Peter</td>
+        <td>I kantinen med Bettina</td>
+        <td>Nedenunder med Anja</td>
+      </tr>
+    </table>
+  </div>
+
+  <a class="tilbage" href="index.html">
+    ← Tilbage til forsiden
+  </a>
+
+<!-- Automatisk tilbagefunktion -->
+
+<div class="inaktiv-overlay" id="inaktivOverlay">
+  <div class="inaktiv-vindue">
+
+    <h2>Er du her stadig?</h2>
+
+    <p>
+      Hvis du vil blive på siden, skal du trykke på knappen nedenfor.
+      Ellers vender skærmen automatisk tilbage til forsiden.
+    </p>
+
+    <button class="inaktiv-knap"
+      onclick="blivPaaSiden()">
+      Jeg vil blive på siden
+    </button>
+
+    <div class="inaktiv-streg">
+      <div class="inaktiv-streg-indhold"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let inaktivTimer;
+let tilbageTimer;
+
+const INAKTIV_TID = 60 * 1000;
+const TILBAGE_TID = 10 * 1000;
+
+function startInaktivTimer() {
+  clearTimeout(inaktivTimer);
+
+  inaktivTimer = setTimeout(visInaktivBesked, INAKTIV_TID);
+}
+
+function visInaktivBesked() {
+  const overlay = document.getElementById("inaktivOverlay");
+
+  overlay.classList.add("vis");
+
+  const streg = overlay.querySelector(".inaktiv-streg-indhold");
+
+  // Genstart stregens animation
+  streg.style.animation = "none";
+  void streg.offsetWidth;
+  streg.style.animation = "inaktivNedtaelling 10s linear forwards";
+
+  tilbageTimer = setTimeout(function() {
+    window.location.href = "index.html";
+  }, TILBAGE_TID);
+}
+
+function blivPaaSiden() {
+  clearTimeout(tilbageTimer);
+
+  document.getElementById("inaktivOverlay").classList.remove("vis");
+
+  startInaktivTimer();
+}
+
+// Aktivitet på skærmen nulstiller minuttet
+["pointerdown", "keydown", "wheel"].forEach(function(hændelse) {
+  document.addEventListener(hændelse, function() {
+    if (!document.getElementById("inaktivOverlay").classList.contains("vis")) {
+      startInaktivTimer();
+    }
+  }, { passive: true });
+});
+
+// Start automatisk
+startInaktivTimer();
+</script>
+  
+</body>
+</html>
