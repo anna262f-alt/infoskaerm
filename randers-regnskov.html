@@ -72,9 +72,26 @@ h1 {
 
 .tilbage {
   display: inline-block;
-  margin-top: 25px;
+  margin: 10px 5px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #00A09A;
   color: white;
   font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.tilbage:hover {
+  background: #008f89;
+}
+
+.tilbage:active {
+  transform: scale(0.95);
+}
 }
 
 @media (max-width: 600px) {
