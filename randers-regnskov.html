@@ -415,12 +415,12 @@ function visBillede() {
 
   visteBilleder.add(raekkefoelge[aktuel]);
 
-  const billedmappe =
-    "https://github.com/anna262f-alt/infoskaerm/tree/main/R.R-billeder";
+ const billedmappe =
+  "https://raw.githubusercontent.com/anna262f-alt/infoskaerm/main/R.R-billeder/";
 
-  const foto = document.getElementById("foto");
+const foto = document.getElementById("foto");
 
-  foto.src = billedmappe + encodeURIComponent(fil);
+foto.src = billedmappe + encodeURIComponent(fil);
 
   document.getElementById("nummer").textContent =
     (aktuel + 1) + " / " + billeder.length;
